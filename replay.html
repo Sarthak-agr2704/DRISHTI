@@ -1,0 +1,12 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>DRISHTI · Guided replay</title>
+<link rel="stylesheet" href="style.css"><style>body{background:#092b29}main{width:min(100vw,calc((100vh - 68px)*16/9));margin:auto}nav{display:flex;gap:12px;margin:10px;align-items:center;color:white}nav input{flex:1;min-width:50px}a{color:#ffd16e;font-weight:bold;font-size:14px}canvas{height:auto;min-height:0}</style>
+<main><canvas width="1440" height="810" id="screen" aria-label="Guided comparison of bus stop layouts"></canvas><nav><button id="go" class="primary">Pause</button><input type="range" aria-label="Demo time" min="0" max="84" value="0" step=".1" id="seek"><a href="index.html">Open audit</a></nav></main>
+<script src="model.js"></script><script src="road.js"></script><script src="replay.js"></script>
+<script>
+const seek=document.getElementById('seek'),go=document.getElementById('go'),ctx=document.getElementById('screen').getContext('2d');
+let time=0,prev=0,active=true;
+function set(t){time=Math.min(t,84);if(time>=84)active=false;go.textContent=active?'Pause':time>=84?'Restart':'Play';seek.value=time;replay(ctx,time,Kerb,drawRoad)}
+function tick(now){if(active)set(time+(prev?(now-prev)/1000:0));prev=now;requestAnimationFrame(tick)}
+go.onclick=()=>{active=!active;set(time>=84?0:time)};seek.oninput=()=>set(+seek.value);
+document.fonts.load('bold 22px Inter').then(()=>document.fonts.load('22px Inter')).then(()=>requestAnimationFrame(tick));
+</script></html>

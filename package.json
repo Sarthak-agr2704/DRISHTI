@@ -1,0 +1,27 @@
+{
+  "name": "drishti-visibility-audit",
+  "version": "3.0.0",
+  "description": "Offline bus stop visibility audit and synchronised 3D screening studio for pedestrian and two-wheeler safety (Team Nirvana).",
+  "private": false,
+  "license": "MIT",
+  "author": "Team Nirvana (Sarthak Agrawal, Vinayak Tripathi, Krishan Yadav)",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "node test.cjs",
+    "smoke": "node smoke.cjs",
+    "test:3": "node tests/drishti3.test.cjs",
+    "test:all": "node test.cjs && node smoke.cjs && node tests/drishti3.test.cjs",
+    "start": "python -m http.server 8000 --bind 127.0.0.1"
+  },
+  "keywords": [
+    "road-safety",
+    "pedestrian-safety",
+    "bus-stop",
+    "visibility",
+    "offline-first",
+    "simulation",
+    "india"
+  ]
+}

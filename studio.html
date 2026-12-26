@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>DRISHTI 3.0 · Studio, Compare &amp; Sites</title>
+  <link rel="stylesheet" href="studio.css">
+</head>
+<body>
+<header>
+  <strong>DRISHTI 3.0</strong>
+  <nav aria-label="Primary navigation">
+    <a href="index.html" id="navAudit">Audit</a>
+    <button type="button" class="active" data-tab="studio" id="navStudio">Studio</button>
+    <button type="button" data-tab="compare" id="navCompare">Compare</button>
+    <button type="button" data-tab="sites" id="navSites">Sites</button>
+  </nav>
+  <div class="hdr-right">
+    <select id="langSelect" aria-label="Language">
+      <option value="en">English</option>
+      <option value="hi">हिन्दी</option>
+      <option value="or">ଓଡ଼ିଆ</option>
+    </select>
+    <button type="button" id="btnExportJson">Export JSON</button>
+    <button type="button" id="btnImportJson">Import JSON</button>
+    <button type="button" id="btnPrint">Print</button>
+  </div>
+</header>
+<div class="disclaimer-bar">
+  <span id="disclaimerText">Simulation and site screening only. Qualified engineering review required.</span>
+  <span id="statusOrigin" class="badge neutral">Synthetic · Uncalibrated template</span>
+</div>
+
+<!-- STUDIO TAB -->
+<main id="tab-studio" class="tab-view active">
+  <div class="studio-grid">
+    <!-- Left tools -->
+    <aside class="panel">
+      <h3>Scene &amp; Scenarios</h3>
+      <div class="btn-row">
+        <button type="button" id="presetVillage" class="primary">Village School</button>
+        <button type="button" id="presetSchoolZone">School Dismissal</button>
+      </div>
+      <div class="ctrl-row">
+        <label for="busGap">Bus gap to crossing <span id="busGapOut">8 m</span></label>
+        <input id="busGap" type="range" min="2" max="35" step="1" value="8">
+      </div>
+      <div class="ctrl-row">
+        <label for="weatherSel">Weather &amp; lighting</label>
+        <select id="weatherSel">
+          <option value="Day">Day (150 m cap, 3.4 m/s²)</option>
+          <option value="Rain">Rain (60 m cap, 2.5 m/s²)</option>
+          <option value="Night">Night (25 m cap, 3.4 m/s²)</option>
+          <option value="WetNight">Wet night (25 m cap, 2.5 m/s²)</option>
+        </select>
+      </div>
+      <div class="ctrl-row">
+        <label for="pedProfile">Pedestrian profile</label>
+        <select id="pedProfile">
+          <option value="ghost_walk">Walking from behind bus</option>
+          <option value="child_run">Child running (editable example)</option>
+          <option value="slow_walk">Slow steady crossing</option>
+          <option value="distracted_pause">Pauses at kerb then crosses</option>
+          <option value="turn_back">Steps out then turns back</option>
+          <option value="seated_wheelchair">Seated viewpoint (1.05 m eye)</option>
+        </select>
+      </div>
+      <div class="ctrl-row">
+        <label for="carSpeed">Car speed (Lane 1) <span id="carSpeedOut">46 km/h</span></label>
+        <input id="carSpeed" type="range" min="15" max="80" step="1" value="46">
+      </div>
+      <div class="ctrl-row">
+        <label for="motoSpeed">Opposite motorcycle <span id="motoSpeedOut">42 km/h</span></label>
+        <input id="motoSpeed" type="range" min="15" max="80" step="1" value="42">
+      </div>
+      <h4>Camera &amp; Overlays</h4>
+      <div class="btn-row">
+        <button type="button" id="camDriver" class="primary">Driver view</button>
+        <button type="button" id="camPed">Pedestrian view</button>
+      </div>
+      <div class="btn-row" id="pedLookRow" style="display:none">
+        <button type="button" data-look="left">Look left</button>
+        <button type="button" data-look="forward" class="primary">Forward</button>
+        <button type="button" data-look="right">Look right</button>
+      </div>
+      <div class="btn-row">
+        <label style="font-size:12px;display:flex;align-items:center;gap:6px"><input type="checkbox" id="chkXray"> <span id="lblXray">Analysis overlay (X-ray)</span></label>
+        <label style="font-size:12px;display:flex;align-items:center;gap:6px"><input type="checkbox" id="chkHeatmap"> Spatial risk heatmap</label>
+      </div>
+      <div class="btn-row">
+        <button type="button" id="btnUndo">Undo</button>
+        <button type="button" id="btnRedo">Redo</button>
+        <button type="button" id="btnResetScene">Reset</button>
+      </div>
+      <h4>What-if Branch</h4>
+      <div class="btn-row">
+        <button type="button" id="btnMoveBus15">+15 m bus gap</button>
+        <button type="button" id="btnTogglePark">Clear parked auto</button>
+        <button type="button" id="btnToggleHump">Speed hump (30)</button>
+        <button type="button" id="btnRestoreBase" class="danger">Restore baseline</button>
+      </div>
+    </aside>
+
+    <!-- Centre synchronised views -->
+    <section>
+      <div class="views-stack">
+        <canvas id="cvOverhead" width="640" height="320" aria-label="Synchronised overhead metric view"></canvas>
+        <canvas id="cvPersp" width="640" height="320" aria-label="Synchronised 3D perspective eye view"></canvas>
+      </div>
+      <div class="timeline-bar">
+        <button type="button" id="btnPlay" class="primary">Play</button>
+        <button type="button" id="btnStepBack">−0.2s</button>
+        <button type="button" id="btnStepFwd">+0.2s</button>
+        <button type="button" id="btnJumpFirst">Jump to first view</button>
+        <input id="timeScrub" type="range" min="0" max="12" step="0.05" value="0" aria-label="Simulation timeline">
+        <span id="timeLabel" style="font-size:12px;font-weight:700;min-width:54px">0.00 s</span>
+        <select id="speedSel" aria-label="Playback speed">
+          <option value="0.25">0.25×</option>
+          <option value="0.5">0.5×</option>
+          <option value="1" selected>1×</option>
+          <option value="2">2×</option>
+          <option value="4">4×</option>
+        </select>
+        <button type="button" id="btnFork">Fork here</button>
+      </div>
+
+      <!-- Local AI Road Scanner & Calibration (F01/F02) -->
+      <div id="scannerPanel" class="panel" style="margin-top:12px">
+        <h3>Local Media Scanner &amp; 4-Point Calibration (Offline)</h3>
+        <p id="modelStatus" class="muted"></p>
+        <div class="scan-box">
+          <div class="btn-row">
+            <input type="file" id="mediaInput" accept="image/jpeg,image/png,image/webp,video/mp4,video/webm">
+            <button type="button" id="btnRunCalib">Test 4-pt calibration</button>
+          </div>
+          <p id="mediaStatus" class="muted" style="margin:4px 0 0">No local media loaded. Manual editing and synthetic simulation remain fully functional.</p>
+          <div id="calibResult" class="muted" style="margin-top:4px"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Right inspector -->
+    <aside class="panel">
+      <h3>Ghost Crossing Inspector</h3>
+      <div id="visBadge" class="badge neutral">Evaluating...</div>
+      <div class="kpi-grid" id="inspectorKpis"></div>
+      <h4>Observer &amp; Blocker</h4>
+      <div class="ctrl-row">
+        <label for="obsSelect">Active observer</label>
+        <select id="obsSelect"></select>
+      </div>
+      <p id="blockerText" class="muted"></p>
+      <h4>Timeline Events (click to seek)</h4>
+      <div id="eventList" class="event-list"></div>
+      <h4>Bidirectional Pairs</h4>
+      <div id="pairList" class="event-list"></div>
+    </aside>
+  </div>
+</main>
+
+<!-- COMPARE TAB -->
+<main id="tab-compare" class="tab-view">
+  <div class="panel">
+    <h3>Baseline vs. Trial Paired Comparison (Same Seed &amp; Traffic)</h3>
+    <p class="muted">Compare the immutable baseline against your active trial branch. Side-by-side overhead views stay synchronised at the current timeline timestamp.</p>
+    <div class="views-stack" style="margin-top:8px">
+      <canvas id="cvCmpBase" width="600" height="260" aria-label="Baseline overhead view"></canvas>
+      <canvas id="cvCmpTrial" width="600" height="260" aria-label="Trial overhead view"></canvas>
+    </div>
+    <div id="cmpTableWrap" style="margin-top:10px;overflow-x:auto"></div>
+  </div>
+  <div class="two-col">
+    <div class="panel">
+      <h3>Algorithmic Road Redesign Optimiser (F08 / F15)</h3>
+      <div class="ctrl-row">
+        <label for="budgetIn">Total budget (INR ₹)</label>
+        <input id="budgetIn" type="number" min="0" step="5000" value="150000">
+      </div>
+      <button type="button" id="btnOptimize" class="primary">Find top 3 feasible options</button>
+      <p class="muted" style="margin-top:6px">Transparent enumeration over sample-estimate interventions. Not a learned AI score.</p>
+      <div id="optResults" style="margin-top:8px"></div>
+    </div>
+    <div class="panel">
+      <h3>Exact Partial-Compliance Bounds (Audit Reference)</h3>
+      <div class="ctrl-row">
+        <label for="cmpCompliance">Assumed speed-cap compliance <span id="cmpCompOut">75%</span></label>
+        <input id="cmpCompliance" type="range" min="0" max="100" step="5" value="75">
+      </div>
+      <div id="complianceResult" class="muted"></div>
+    </div>
+  </div>
+</main>
+
+<!-- SITES TAB -->
+<main id="tab-sites" class="tab-view">
+  <div class="two-col" style="margin-top:0">
+    <div class="panel">
+      <h3>Offline Coordinate Grid (Synthetic Sites)</h3>
+      <p class="muted">No external map tiles required. Locations below are fictional Odisha sample sites.</p>
+      <div id="siteGrid" class="site-grid" style="margin-top:8px"></div>
+      <div class="btn-row" style="margin-top:8px">
+        <button type="button" id="btnExportGeo">Export GeoJSON</button>
+      </div>
+    </div>
+    <div class="panel">
+      <h3>Municipal Priority Summary</h3>
+      <div id="evidenceBanner" class="badge warn" style="margin-bottom:8px">Synthetic data only — zero field observations</div>
+      <div class="ctrl-row">
+        <label for="siteSearch">Filter sites</label>
+        <input id="siteSearch" type="text" placeholder="Search district, ID or rationale...">
+      </div>
+      <div id="siteSummary" class="muted"></div>
+    </div>
+  </div>
+  <div class="panel" style="margin-top:12px;overflow-x:auto">
+    <h3>Site Priority Table</h3>
+    <table id="siteTable">
+      <thead><tr><th>ID</th><th>Name</th><th>Source</th><th>Sim. Shortfalls</th><th>Est. Cost (INR)</th><th>Status</th><th>Rationale</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </div>
+</main>
+
+<script src="model.js"></script>
+<script src="src/core/scenario.js"></script>
+<script src="src/simulation/engine.js"></script>
+<script src="src/views/studio-view.js"></script>
+<script src="src/vision/scanner.js"></script>
+<script src="src/planning/sites.js"></script>
+<script src="src/i18n/messages.js"></script>
+<script src="studio.js"></script>
+</body>
+</html>

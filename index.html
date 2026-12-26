@@ -1,0 +1,31 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>DRISHTI · Bus stop visibility audit</title><link rel="stylesheet" href="style.css">
+<header><div class="wrap"><strong><i></i>DRISHTI</strong><span>Seeing Beyond Blind Spots</span><div class="right"><button id="studioLink" onclick="location.href='studio.html'">Studio 3.0 →</button><button id="guide" onclick="location.href='replay.html'">Demo</button><button id="how">Method</button><button id="print">Print</button><button id="reset">Reset</button><button id="export">Export audit ↓</button></div></div></header>
+<main class="wrap">
+<div class="intro"><div><small>TEAM NIRVANA &nbsp; / &nbsp; PEDESTRIAN SAFETY</small><h1>Bus stop visibility audit</h1></div><div id="weather" class="segments"><button>Day</button><button>Rain</button><button>Night</button><button data-cond="WetNight">Rain + Night</button></div></div>
+<div class="layout">
+<aside class="panel"><h2>Site conditions</h2>
+<button id="data"><b id="origin"></b><span>Edit ↗</span></button>
+<div id="controls"></div>
+<div id="condition"></div>
+<p class="fine">One approach on a straight, level road. Use for screening only. An engineer must check both directions on site.</p></aside>
+<section>
+<div class="panel scene">
+<div class="top"><h2 id="scenario"></h2><button id="play">▶ &nbsp; Replay approach</button></div>
+<canvas width="1800" height="456" id="road" aria-label="Top view of the bus, driver, sight line and pedestrian"></canvas>
+<div id="metrics" aria-live="polite"></div>
+<div id="conclusion"></div>
+</div>
+<div class="panel table"><div class="top"><h2>Compare layouts</h2><span>Select any row to inspect it</span></div>
+<div class="row labels"><span>Scenario</span><span>Gap</span><span>85th percentile</span><span>Shortfalls</span></div>
+<div id="rows"></div>
+</div>
+<div class="subgrid">
+<div class="panel chart-panel"><div class="top"><h2>Stopping distance vs. view</h2><span id="chartNote"></span></div><div id="chart"></div></div>
+<div class="panel matrix-panel"><div class="top"><h2>All-conditions stress test</h2><span>Click a cell to inspect</span></div><div id="matrix"></div></div>
+</div>
+<div class="panel saved-panel"><div class="top"><h2>Saved snapshots</h2><button id="saveSnap" class="chip">+ Pin current setup</button></div><div id="snapshots"></div></div>
+</section>
+</div><footer>DRISHTI &nbsp; / &nbsp; Offline prototype <span>Shortfall means the model needs more stopping distance than the available view.</span></footer>
+</main>
+<dialog id="popup"><form method="dialog"><button class="close" aria-label="Close">×</button></form><div id="body"></div></dialog>
+<script src="model.js"></script><script src="road.js"></script><script src="app.js"></script></html>

@@ -1,0 +1,6 @@
+site_id,source,condition,gap_m,setback_m,offset_m,observed_view_m,predicted_view_m,notes
+SYN-01,synthetic,Day,8,1,1.75,18,22,Near school gate - synthetic example
+SYN-02,synthetic,Day,10,1,1.75,25.5,27.5,Straight village road - synthetic example
+SYN-03,synthetic,Day,12,1,1.75,31,33,Flat shoulder - synthetic example
+SYN-04,synthetic,Day,15,1,1.75,39.75,41.25,Bus bay offset - synthetic example
+SYN-05,synthetic,Day,18,1,1.75,51,49.5,Clear afternoon - synthetic example
